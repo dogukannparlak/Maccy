@@ -25,3 +25,6 @@
 "history_item_image_accessibility_label_no_app" = "ছবি, %d×%d";
 "history_item_image_accessibility_generic" = "ছবি";
 "toolbar_remove_paste_stack_action" = "পেস্ট স্ট্যাক বন্ধ করুন";
+"filter_menu" = "Filter";
+"filter_applications" = "Applications";
+"filter_clear" = "Clear Filters";

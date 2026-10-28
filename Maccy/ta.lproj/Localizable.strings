@@ -30,3 +30,6 @@
 "history_item_image_accessibility_label_no_app" = "படம், %d×%d";
 "history_item_image_accessibility_generic" = "படம்";
 "toolbar_remove_paste_stack_action" = "ஒட்டுதல் அடுக்கை நிறுத்து";
+"filter_menu" = "Filter";
+"filter_applications" = "Applications";
+"filter_clear" = "Clear Filters";

@@ -30,3 +30,6 @@
 "history_item_image_accessibility_label_no_app" = "Bilde, %d×%d";
 "history_item_image_accessibility_generic" = "Bilde";
 "toolbar_remove_paste_stack_action" = "Stopp innlimingsstabelen";
+"filter_menu" = "Filter";
+"filter_applications" = "Applications";
+"filter_clear" = "Clear Filters";

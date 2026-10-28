@@ -30,3 +30,6 @@
 "history_item_image_accessibility_label_no_app" = "Görüntü, %d×%d";
 "history_item_image_accessibility_generic" = "Görüntü";
 "toolbar_remove_paste_stack_action" = "Yapıştırma yığınını durdur";
+"filter_menu" = "Filtrele";
+"filter_applications" = "Uygulamalar";
+"filter_clear" = "Filtreleri Temizle";

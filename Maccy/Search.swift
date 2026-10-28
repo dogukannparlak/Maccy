@@ -53,8 +53,11 @@ class Search {
         return false
       }
 
-      // Not localized, so "FIN" still matches "Finder" in the Turkish locale.
-      return applications.contains { application.range(of: $0, options: .caseInsensitive) != nil }
+      // Spaces are ignored, as a query word cannot contain them, so
+      // "app:GoogleChrome" matches "Google Chrome". Not localized, so "FIN"
+      // still matches "Finder" in the Turkish locale.
+      let name = application.filter { !$0.isWhitespace }
+      return applications.contains { name.range(of: $0, options: .caseInsensitive) != nil }
     }
   }
 
@@ -136,6 +139,62 @@ class Search {
     }
 
     return (filters, words.joined(separator: " ").trimmingCharacters(in: .whitespaces))
+  }
+
+  // The filter menu toggles the same words that can be typed, so the query
+  // stays the only place where filters are kept.
+  static func filters(in query: String) -> Filters {
+    return splitFilters(from: query).0
+  }
+
+  static func word(for kind: HistoryItem.Kind) -> String {
+    return kindPrefix + kind.rawValue
+  }
+
+  static func word(forApplication name: String) -> String {
+    return applicationPrefix + name.filter { !$0.isWhitespace }
+  }
+
+  static func contains(_ word: String, in query: String) -> Bool {
+    return query.split(separator: " ").contains { $0.caseInsensitiveCompare(word) == .orderedSame }
+  }
+
+  // Removes the word if the query has it, otherwise adds it after the other
+  // filters. A trailing space is kept after a filter, so typing goes on with
+  // a new word.
+  static func toggling(_ word: String, in query: String) -> String {
+    var words = query.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+    if contains(word, in: query) {
+      words.removeAll { $0.caseInsensitiveCompare(word) == .orderedSame }
+    } else {
+      let index = words.lastIndex { isFilter($0) }.map { $0 + 1 } ?? 0
+      words.insert(word, at: index)
+    }
+
+    return joined(words)
+  }
+
+  static func removingFilters(from query: String) -> String {
+    let words = query.split(separator: " ", omittingEmptySubsequences: false).map(String.init)
+    return joined(words.filter { !isFilter($0) })
+  }
+
+  private static func joined(_ words: [String]) -> String {
+    let query = words.joined(separator: " ").trimmingCharacters(in: .whitespaces)
+    guard let last = query.split(separator: " ").last, isFilter(String(last)) else {
+      return query
+    }
+
+    return query + " "
+  }
+
+  private static func isFilter(_ word: String) -> Bool {
+    let word = Substring(word)
+    if let value = value(of: word, prefix: kindPrefix) {
+      return HistoryItem.Kind(rawValue: value.lowercased()) != nil
+    }
+
+    return value(of: word, prefix: applicationPrefix) != nil
   }
 
   private static func value(of word: Substring, prefix: String) -> String? {

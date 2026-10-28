@@ -288,6 +288,30 @@ extension SharedStateTests {
       #expect(objects(search("app:", within: items)) == [])
     }
 
+    @Test("Toggle filter words in the query")
+    func toggleFilterWords() {
+      let link = Search.word(for: .link)
+      let chrome = Search.word(forApplication: "Google Chrome")
+
+      #expect(chrome == "app:GoogleChrome")
+      #expect(Search.toggling(link, in: "") == "type:link ")
+      #expect(Search.toggling(link, in: "invoice") == "type:link invoice")
+      #expect(Search.toggling(chrome, in: "type:link invoice") == "type:link app:GoogleChrome invoice")
+      #expect(Search.toggling(link, in: "type:link app:GoogleChrome invoice") == "app:GoogleChrome invoice")
+      #expect(Search.toggling(link, in: "TYPE:LINK ") == "")
+      #expect(Search.contains(link, in: "foo Type:Link"))
+      #expect(!Search.contains(link, in: "type:linked"))
+      #expect(Search.removingFilters(from: "type:link app:Safari invoice type:fi") == "invoice type:fi")
+      #expect(Search.filters(in: "type:link app:Safari").kinds == [.link])
+    }
+
+    @Test("Application names match without spaces")
+    func applicationNamesMatchWithoutSpaces() {
+      let filters = Search.filters(in: "app:GoogleChrome")
+      #expect(filters.matches(kind: .text, application: "Google Chrome"))
+      #expect(!filters.matches(kind: .text, application: "Google Drive"))
+    }
+
     private func search(_ string: String) -> [Search.SearchResult] {
       return search(string, within: items)
     }

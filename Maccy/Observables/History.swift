@@ -31,6 +31,23 @@ class History: ItemsContainer { // swiftlint:disable:this type_body_length
   }
   var availablePins: [String] { pinManager.availablePins }
 
+  // Names of the applications items were copied from, for the filter menu.
+  // Names are looked up once per bundle rather than once per item.
+  var applications: [String] {
+    var bundles: Set<String> = []
+    var names: Set<String> = []
+    for item in allPinnedItems + allUnpinnedItems {
+      if item.item.universalClipboard {
+        names.insert(item.application ?? "")
+      } else if let bundle = item.item.application, bundles.insert(bundle).inserted {
+        names.insert(item.application ?? "")
+      }
+    }
+    names.remove("")
+
+    return names.sorted { $0.localizedStandardCompare($1) == .orderedAscending }
+  }
+
   var firstPinnedItem: HistoryItemDecorator? { pinnedItems.first }
   var firstUnpinnedItem: HistoryItemDecorator? { unpinnedItems.first }
 

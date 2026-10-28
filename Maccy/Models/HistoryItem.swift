@@ -345,3 +345,20 @@ extension HistoryItem {
     return NSColor(hexString: text) != nil
   }
 }
+
+extension HistoryItem.Kind: CustomStringConvertible {
+  var description: String {
+    switch self {
+    case .text:
+      return NSLocalizedString("KindText", tableName: "PreviewItemView", comment: "")
+    case .link:
+      return NSLocalizedString("KindLink", tableName: "PreviewItemView", comment: "")
+    case .color:
+      return NSLocalizedString("KindColor", tableName: "PreviewItemView", comment: "")
+    case .image:
+      return NSLocalizedString("KindImage", tableName: "PreviewItemView", comment: "")
+    case .file:
+      return NSLocalizedString("KindFile", tableName: "PreviewItemView", comment: "")
+    }
+  }
+}

@@ -25,3 +25,6 @@
 "history_item_image_accessibility_label_no_app" = "Imagine, %d×%d";
 "history_item_image_accessibility_generic" = "Imagine";
 "toolbar_remove_paste_stack_action" = "Oprește stiva de lipire";
+"filter_menu" = "Filter";
+"filter_applications" = "Applications";
+"filter_clear" = "Clear Filters";

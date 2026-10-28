@@ -30,3 +30,6 @@
 "history_item_image_accessibility_label_no_app" = "Gambar, %d×%d";
 "history_item_image_accessibility_generic" = "Gambar";
 "toolbar_remove_paste_stack_action" = "Hentikan tumpukan tempel";
+"filter_menu" = "Filter";
+"filter_applications" = "Applications";
+"filter_clear" = "Clear Filters";
